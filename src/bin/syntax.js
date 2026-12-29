@@ -751,7 +751,8 @@ function tokenize(string, lexGrammar) {
 
 function main() {
   if (options.version) {
-    const pkg = require('../package.json');
+    // ROOT is `src/` or `dist/`, both next to package.json.
+    const pkg = require(ROOT + '../package.json');
     console.info(`v${pkg.version}`);
 
     if (!options.grammar && !options.lex) {
